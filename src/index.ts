@@ -11,7 +11,6 @@ interface BaseProduct {
     inStock: boolean
 }
 
-// характеристики товару по варіанту
 interface Product extends BaseProduct {
     unitOfMeasure: "kg" | "m2" | "m3"
     weightPerUnitKg: number
@@ -55,7 +54,6 @@ function calculateLineTotal(price: number, quantity: number, discountPercent: nu
     return Math.round(total * 100) / 100
 }
 
-// ---------------- Рівень 2 ----------------
 
 type OrderStatus = "pending" | "processing" | "shipped" | "delivered" | "cancelled"
 
@@ -79,7 +77,6 @@ type Order = {
     delivery: DeliveryMethod
 } & TimestampMetadata
 
-// рахує скільки важить все замовлення
 function calculateOrderWeight(items: CartItem[]): number {
     let weight = 0
     for (const item of items) {
@@ -93,7 +90,6 @@ function updateOrderStatus(order: Order, newStatus: OrderStatus): Order {
         throw new Error("Замовлення вже " + order.status + ", статус змінити не можна")
     }
 
-    // повертаємо новий об'єкт, старий не чіпаємо
     return { ...order, status: newStatus, updatedAt: new Date() }
 }
 
@@ -112,7 +108,6 @@ function validateCustomerInput(input: unknown): string {
     return email
 }
 
-// ---------------- перевірка ----------------
 
 console.log("--- Каталог будівельних матеріалів ---")
 
